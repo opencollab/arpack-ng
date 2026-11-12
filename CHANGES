@@ -36,6 +36,7 @@ arpack-ng - next
  * Enable QEMU emulation for armv7 on aarch64 in the CI workflow on Alpine Linux and Ubuntu.
  * Add CI coverage for building PARPACK without MPI compiler wrappers.
  * autotools: Explicitly link to MPI libraries when checking for `MPI_Comm_c2f` function during configuration.
+ * autotools: Link tests and examples for PARPACK explicitly to MPI libraries.
 
 [ Mohamed Amine Zghal ]
  * [BUG FIX] Rename zzdotc to zzdotc10 and ccdotc to ccdotc10 to avoid symbol collision with ScaLAPACK.
