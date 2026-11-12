@@ -34,6 +34,7 @@ arpack-ng - next
  * Work around an incompatibility with `sudo-rs` by pinning the Alpine Linux CI to an Ubuntu 24.04 image.
  * Add CI coverage for building PARPACK without MPI compiler wrappers.
  * autotools: Explicitly link to MPI libraries when checking for `MPI_Comm_c2f` function during configuration.
+ * autotools: Link tests and examples for PARPACK explicitly to MPI libraries.
 
 [ Mohamed Amine Zghal ]
  * [BUG FIX] Rename zzdotc to zzdotc10 and ccdotc to ccdotc10 to avoid symbol collision with ScaLAPACK.
