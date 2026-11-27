@@ -33,6 +33,10 @@ arpack-ng - next
  * CMake: Fix include directories for tests of PARPACK with ICB.
  * Work around an incompatibility with `sudo-rs` by pinning the Alpine Linux CI to an Ubuntu 24.04 image.
 
+[ Mohamed Amine Zghal ]
+ * [BUG FIX] Rename zzdotc to zzdotc10 and ccdotc to ccdotc10 to avoid symbol collision with ScaLAPACK.
+ * Add PARPACK test and example linked with ScaLAPACK, covering the pdlamch10/pslamch10 (#21) and zzdotc10/ccdotc10 (#505) renames (CMake: -DSCALAPACK=ON, autotools: --with-scalapack).
+
 [ Szabolcs Horvát ]
  * fix obsolescent character length warnings
 
