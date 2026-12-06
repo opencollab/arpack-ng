@@ -27,12 +27,15 @@ void dMatVec(const double* x, double* y) {
 };
 
 int ds() {
-  const a_int N      = 1000;
-  const a_int nev    = 9;
-  const a_int ncv    = 2 * nev + 1;
-  const a_int ldv    = N;
-  const a_int ldz    = N;
-  const a_int lworkl = ncv * (ncv + 8);
+  // Array sizes must be constant expressions (MSVC has no VLA support).
+  enum {
+    N      = 1000,
+    nev    = 9,
+    ncv    = 2 * nev + 1,
+    ldv    = N,
+    ldz    = N,
+    lworkl = ncv * (ncv + 8)
+  };
   const a_int rvec   = 1;      // need eigenvectors
 
   const double tol = 0.000001; // small tol => more stable checks after EV computation.
@@ -92,16 +95,23 @@ int ds() {
 
 void zMatVec(const a_dcomplex* x, a_dcomplex* y) {
   int i;
-  for (i = 0; i < 1000; ++i) y[i] = x[i] * CMPLX(i + 1.0, i + 1.0);
+  for (i = 0; i < 1000; ++i) {
+    // y = x * (i+1)(1+I), without complex operators (not supported by MSVC).
+    double s = i + 1.0, re = creal(x[i]), im = cimag(x[i]);
+    y[i] = CMPLX(re * s - im * s, re * s + im * s);
+  }
 };
 
 int zn() {
-  const a_int N      = 1000;
-  const a_int nev    = 9;
-  const a_int ncv    = 2 * nev + 1;
-  const a_int ldv    = N;
-  const a_int ldz    = N;
-  const a_int lworkl = ncv * (3 * ncv + 5);
+  // Array sizes must be constant expressions (MSVC has no VLA support).
+  enum {
+    N      = 1000,
+    nev    = 9,
+    ncv    = 2 * nev + 1,
+    ldv    = N,
+    ldz    = N,
+    lworkl = ncv * (3 * ncv + 5)
+  };
   const a_int rvec   = 0;                 // eigenvectors omitted
 
   const double tol = 0.000001;            // small tol => more stable checks after EV computation.
