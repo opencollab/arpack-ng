@@ -21,16 +21,21 @@ void matVec(float *x, float *y) {
 };
 
 int main() {
+  // Array sizes must be constant expressions (MSVC has no VLA support).
+  enum {
+    N = 1000,
+    nev = 9,
+    ncv = 2 * nev + 1,
+    ldv = N,
+    ldz = N + 1,
+    lworkl = 3 * (ncv * ncv) + 6 * ncv
+  };
   a_int ido = 0;
   char bmat[] = "I";
-  a_int N = 1000;
   char which[] = "LM";
-  a_int nev = 9;
   float tol = 0;
   float resid[N];
-  a_int ncv = 2 * nev + 1;
   float V[ncv * N];
-  a_int ldv = N;
   a_int iparam[11];
   a_int ipntr[14];
   float workd[3 * N];
@@ -40,15 +45,13 @@ int main() {
   float *di = (float *)malloc((nev + 1) * sizeof(float));
   a_int select[3 * ncv];
   float z[(N + 1) * (nev + 1)];
-  a_int ldz = N + 1;
   float sigmar = 0;
   float sigmai = 0;
   float workev[3 * ncv];
   int k;
   for (k = 0; k < 3 * N; ++k) workd[k] = 0;
-  float workl[3 * (ncv * ncv) + 6 * ncv];
-  for (k = 0; k < 3 * (ncv * ncv) + 6 * ncv; ++k) workl[k] = 0;
-  a_int lworkl = 3 * (ncv * ncv) + 6 * ncv;
+  float workl[lworkl];
+  for (k = 0; k < lworkl; ++k) workl[k] = 0;
   a_int info = 0;
 
   iparam[0] = 1;
