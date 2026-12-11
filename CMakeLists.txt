@@ -678,6 +678,10 @@ function(build_tests)
   target_link_libraries(bug_79_double_complex arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
   add_test(bug_79_double_complex_tst ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/bug_79_double_complex)
 
+  add_executable(complex_ncv TESTS/complex_ncv.f)
+  target_link_libraries(complex_ncv arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
+  add_test(complex_ncv_tst ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/complex_ncv)
+
   add_executable(bug_142 TESTS/bug_142.f)
   target_link_libraries(bug_142 arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
   add_test(bug_142_tst ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/bug_142)
@@ -708,6 +712,10 @@ function(build_tests)
     add_executable(parpack_default_tol PARPACK/TESTS/MPI/parpack_default_tol.f)
     target_link_libraries(parpack_default_tol parpack arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
     add_test(parpack_default_tol_tst mpiexec -n 2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/parpack_default_tol)
+
+    add_executable(parpack_complex_ncv PARPACK/TESTS/MPI/parpack_complex_ncv.f)
+    target_link_libraries(parpack_complex_ncv parpack arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
+    add_test(parpack_complex_ncv_tst mpiexec -n 2 ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/parpack_complex_ncv)
 
     if (SCALAPACK)
       add_executable(parpack_scalapack PARPACK/TESTS/MPI/parpack_scalapack.f)

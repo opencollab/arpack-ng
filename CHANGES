@@ -12,6 +12,10 @@ arpack-ng - next
  * [BUG FIX] Make sure the restart file of the arpack solver i written.
  * [BUG FIX] Change arpack solver API.
 
+[ Gabriele Bozzola ]
+ * [BUG FIX] pcneupd/pzneupd: do not compare NCV with the local N, which is the number of rows on the calling process (as pdneupd and psneupd do).
+ * [BUG FIX] cneupd/zneupd/pcneupd/pzneupd: accept NCV = NEV + 1, as cnaupd/znaupd/pcnaupd/pznaupd do (see PARPACK_CHANGES, items 28 and 29).
+
 [ Henri Menke ]
  * [BUG FIX] Add missing stdexcept header
 
