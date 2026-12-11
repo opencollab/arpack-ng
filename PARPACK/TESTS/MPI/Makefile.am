@@ -5,7 +5,7 @@ LDADD = $(top_builddir)/PARPACK/SRC/MPI/libparpack$(LIBSUFFIX)$(ITF64SUFFIX).la 
 LOG_COMPILER = mpirun
 LOG_FLAGS = -n 2
 
-SISS = issue46 parpack_bug_499 parpack_default_tol
+SISS = issue46 parpack_bug_499 parpack_default_tol parpack_complex_ncv
 
 check_PROGRAMS = $(SISS)
 if SCALAPACK
@@ -24,6 +24,8 @@ issue46_SOURCES= issue46.f
 parpack_bug_499_SOURCES = bug_499.f
 
 parpack_default_tol_SOURCES = parpack_default_tol.f
+
+parpack_complex_ncv_SOURCES = parpack_complex_ncv.f
 
 if SCALAPACK
 parpack_scalapack_SOURCES = parpack_scalapack.f

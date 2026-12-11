@@ -1,6 +1,6 @@
 LDADD=$(top_builddir)/SRC/libarpack$(LIBSUFFIX)$(ITF64SUFFIX).la $(LAPACK_LIBS) $(BLAS_LIBS)
 
-check_PROGRAMS = dnsimp bug_1323 bug_58_double bug_79_double_complex bug_142 bug_142_gen bug_499 default_tol
+check_PROGRAMS = dnsimp bug_1323 bug_58_double bug_79_double_complex complex_ncv bug_142 bug_142_gen bug_499 default_tol
 if ICB
 check_PROGRAMS += icb_arpack_c
 check_PROGRAMS += icb_arpack_cpp
@@ -18,6 +18,8 @@ bug_1323_SOURCES = bug_1323.f
 bug_58_double_SOURCES = bug_58_double.f
 
 bug_79_double_complex_SOURCES = bug_79_double_complex.f
+
+complex_ncv_SOURCES = complex_ncv.f
 
 bug_142_SOURCES = bug_142.f
 
