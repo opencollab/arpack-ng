@@ -675,7 +675,12 @@ class arpackSolver {
           solver.compute(S);
         }
 
-        rc = 0;
+        if (!checkSolverInfo(solver, 0)) {
+          cerr << "Error: Eigen solver initialization failed" << endl;
+          rc = 1;
+        }
+        else
+          rc = 0;
       }
       else {cerr << "Error: arpack mode must be 1, 2 or 3 - KO" << endl; rc = 1;}
 
@@ -815,6 +820,7 @@ class arpackSolver {
         if (info ==  3) cerr << "Error: [dz][sn]aupd - KO: no shifts could be applied. Increase --nbCV..." << endl;
         if (info == -9) cerr << "Error: [dz][sn]aupd - KO: starting vector is zero. Retry: play with shift..." << endl;
         if (info < 0) {cerr << "Error: [dz][sn]aupd - KO with info " << info << ", nbIt " << iparamAupd[2] << endl; return 1;}
+        if (ido == 99) break;
 
         // Reverse Communication Interface: perform actions according to arpack.
 
@@ -834,10 +840,14 @@ class arpackSolver {
             Y = A * X;
             auto YY = Y;          // Use copy of Y (not Y) for solve (avoid potential memory overwrite as Y is both in/out).
             Y = solver.solve(YY); // Y = B^-1 * A * X.
+            if (checkSolver(solver, Y) != 0)
+              return 1;
           }
           else if (iparamAupd[6] == 3) {
             auto Z = (*B) * X;   // Z = B * X.
             Y = solver.solve(Z); // Y = (A - sigma * B)^-1 * B * X.
+            if (checkSolver(solver, Y) != 0)
+              return 1;
           }
         }
         else if (ido == 1) {
@@ -849,11 +859,15 @@ class arpackSolver {
             if (symPb) X = Y;     // Remark 5 in dsaupd documentation.
             auto YY = Y;          // Use copy of Y (not Y) for solve (avoid potential memory overwrite as Y is both in/out).
             Y = solver.solve(YY); // Y = B^-1 * A * X.
+            if (checkSolver(solver, Y) != 0)
+              return 1;
           }
           else if (iparamAupd[6] == 3) {
             a_int zIdx = ipntrAupd[2] - 1; // 0-based (Fortran is 1-based).
             EV Z(workd + zIdx, nbDim); // Arpack provides Z.
             Y = solver.solve(Z);       // Y = (A - sigma * B)^-1 * B * X.
+            if (checkSolver(solver, Y) != 0)
+              return 1;
           }
         }
         else if (ido == 2) {
@@ -917,6 +931,41 @@ class arpackSolver {
     virtual int initSolver(SLV & solver) = 0;
 
     virtual void dumpAllParameters() = 0;
+
+    // Use SFINAE to check if solver.info() is a valid expression
+    template <typename T>
+    static auto checkSolverInfo(T const& solver, int)
+        -> decltype(solver.info() == Eigen::Success)
+    {
+      auto info = solver.info();
+
+      if (info != Eigen::Success) {
+        cerr << "Error: Eigen solver failed (info=" << info << ")" << endl;
+        return false;
+      }
+
+      return true;
+    }
+
+    // Only used (with `int` argument) if previous overload could not be instatiated
+    template <typename T>
+    static bool checkSolverInfo(T const&, long)
+    {
+      // Solver does not provide info()
+      return true;
+    }
+
+    int checkSolver(SLV const& solver, EV const& Y) {
+      if (!checkSolverInfo(solver, 0))
+        return 1;
+
+      if (!Y.allFinite()) {
+        cerr << "Error: Eigen solver returned non-finite values" << endl;
+        return 1;
+      }
+
+      return 0;
+    }
 
   // Public members.
 
