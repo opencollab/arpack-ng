@@ -34,6 +34,7 @@ arpack-ng - next
  * Work around an incompatibility with `sudo-rs` by pinning the Alpine Linux CI to an Ubuntu 24.04 image.
  * Use Python-Boost package as provided by Ubuntu in the CI tests.
  * Enable QEMU emulation for armv7 on aarch64 in the CI workflow on Alpine Linux and Ubuntu.
+ * Add sanity checks in Eigen bindings of C++ solver.
 
 [ Mohamed Amine Zghal ]
  * [BUG FIX] Rename zzdotc to zzdotc10 and ccdotc to ccdotc10 to avoid symbol collision with ScaLAPACK.
