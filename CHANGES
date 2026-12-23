@@ -33,6 +33,7 @@ arpack-ng - next
  * CMake: Fix include directories for tests of PARPACK with ICB.
  * Work around an incompatibility with `sudo-rs` by pinning the Alpine Linux CI to an Ubuntu 24.04 image.
  * Enable QEMU emulation for armv7 on aarch64 in the CI workflow on Alpine Linux.
+ * Add sanity checks in Eigen bindings of C++ solver.
 
 [ Mohamed Amine Zghal ]
  * [BUG FIX] Rename zzdotc to zzdotc10 and ccdotc to ccdotc10 to avoid symbol collision with ScaLAPACK.
