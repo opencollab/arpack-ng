@@ -690,6 +690,10 @@ function(build_tests)
   target_link_libraries(bug_499 arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
   add_test(bug_499_tst ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/bug_499)
 
+  add_executable(bug_215 TESTS/bug_215.f)
+  target_link_libraries(bug_215 arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
+  add_test(bug_215_tst ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/bug_215)
+
   add_executable(default_tol TESTS/default_tol.f)
   target_link_libraries(default_tol arpack ${LAPACK_BLAS_LIBS} ${EXTRA_LDFLAGS})
   add_test(default_tol_tst ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/default_tol)
