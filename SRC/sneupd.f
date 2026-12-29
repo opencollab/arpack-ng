@@ -1057,6 +1057,18 @@ c        %---------------------------------------%
 c
          call sger(n, nconv, one, resid, 1, workev, 1, z, ldz)
 c
+c        %----------------------------------------------------%
+c        | The reciprocal transformation reverses the sign of |
+c        | the imaginary parts. Conjugate each encoded vector |
+c        | so Z represents the positive imaginary Ritz value. |
+c        %----------------------------------------------------%
+c
+         do 120 j=1, nconv-1
+            if (di(j) .lt. zero) then
+               call sscal(n, -one, z(1,j+1), 1)
+            end if
+ 120     continue
+c
       end if
 c
  9000 continue
