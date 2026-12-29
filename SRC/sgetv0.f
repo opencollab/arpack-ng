@@ -61,6 +61,7 @@ c
 c  RESID   Real array of length N.  (INPUT/OUTPUT)
 c          Initial residual vector to be generated.  If RESID is
 c          provided, force RESID into the range of the operator OP.
+c          For BMAT = 'I', a starting vector with OP*RESID = 0 is kept.
 c
 c  RNORM   Real scalar.  (OUTPUT)
 c          B-norm of the generated residual.
@@ -278,7 +279,17 @@ c     %------------------------------------------------------%
 c
       call arscnd (t2)
       first = .TRUE.
-      if (itry .eq. 1) call scopy (n, workd(n + 1), 1, resid, 1)
+c
+c     %------------------------------------------------------%
+c     | If OP*r = 0, r is an eigenvector of OP. Keep it then |
+c     | as the starting vector instead of replacing it by 0. |
+c     %------------------------------------------------------%
+c
+      if (itry .eq. 1) then
+         if (bmat .eq. 'G' .or. j .gt. 1 .or.
+     &       snrm2(n, workd(n+1), 1) .ne. zero)
+     &      call scopy (n, workd(n+1), 1, resid, 1)
+      end if
       if (bmat .eq. 'G') then
          nbx = nbx + 1
          ipntr(1) = n + 1
